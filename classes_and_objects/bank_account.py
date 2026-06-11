@@ -83,3 +83,43 @@ Explanation:
 =================================================
 
 """
+class BankAccount:
+    def __init__(self, name, acc_no, balance=0):
+        self.name = name
+        self.acc_no = acc_no
+        self.balance = max(0, balance)
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Invalid deposit amount")
+        else:
+            self.balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Invalid withdrawal amount")
+        elif amount > self.balance:
+            print("Insufficient funds")
+        else:
+            self.balance -= amount
+
+    def get_balance(self):
+        return self.balance
+
+    def __str__(self):
+        return f"Account[{self.acc_no} - {self.name}]: ${self.balance}"
+
+
+
+a1 = BankAccount("Alice", "001", 500)
+a2 = BankAccount("Bob", "002")
+
+a1.deposit(200)
+a1.withdraw(100)
+a1.withdraw(2000)
+
+a2.deposit(-50)
+a2.deposit(300)
+
+print(a1)
+print(a2)
