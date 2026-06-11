@@ -79,3 +79,47 @@ Explanation:
 =================================================
 
 """
+class Student:
+    def __init__(self, name, roll, marks=None):
+        self.name = name
+        self.roll = roll
+        self.marks = [] if marks is None else marks
+
+    def add_mark(self, mark):
+        if 0 <= mark <= 100:
+            self.marks.append(mark)
+        else:
+            print("Invalid mark")
+
+    def total(self):
+        return sum(self.marks)
+
+    def average(self):
+        return self.total() / len(self.marks) if self.marks else 0
+
+    def grade(self):
+        avg = self.average()
+        if avg >= 90:
+            return "A"
+        elif avg >= 75:
+            return "B"
+        elif avg >= 50:
+            return "C"
+        return "F"
+
+    def report(self):
+        return (self.name, self.roll, self.total(),
+                self.average(), self.grade())
+
+
+
+s1 = Student("Alice", 101)
+for m in [90, 85, 95]:
+    s1.add_mark(m)
+
+s2 = Student("Bob", 102)
+for m in [40, 55, 60]:
+    s2.add_mark(m)
+
+print(s1.report())
+print(s2.report())
